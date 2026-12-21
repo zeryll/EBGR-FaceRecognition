@@ -1,30 +1,50 @@
-# Virtual Environments (Sangat penting di-ignore karena venv Windows tidak kompatibel dengan Linux)
+# ============================================================
+#  E-BGR — .gitignore
+#  Kode + dokumen ikut ke GitHub; venv, data wajah, cache, dan file sementara tidak.
+# ============================================================
+
+# Virtual environment (venv Windows tidak kompatibel dengan Raspberry Pi/Linux)
 venv/
 env/
 ENV/
 .venv/
 
-# Python Bytecode & Cache
+# Python bytecode & cache
 __pycache__/
 *.py[cod]
 *$py.class
 *.pyc
 
-# Database lokal & media jika tidak ingin di-push (opsional)
-# data/local_ebgr.db
-# data/tamu/
+# Data uji / basis data / foto wajah (data pribadi & berubah saat pengujian)
+EBGR_Distributed/Laptop_Backend/data/
+EBGR_Simulasi_Laptop/Laptop_Backend/data/
+EBGR_Distributed/Laptop_Backend/hasil_uji/
+EBGR_Distributed/Raspberry_Engine/hasil_uji/
+EBGR_Simulasi_Laptop/Laptop_Backend/hasil_uji/
+EBGR_Simulasi_Laptop/Raspberry_Engine/hasil_uji/
 
-# IDE & Editor files
+# Arsip hasil uji & zip backup
+_hasil_uji_*/
+_arsip_sebelum_uji_*/
+hasil_uji_lama_*/
+*_lama_*.csv
+*.zip
+*.tar.gz
+
+# File sementara Windows / editor
+Thumbs.db
+.DS_Store
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Zip / temporary backup
-*.zip
-*.tar.gz
 *.log
 
-# OS generated files
-Thumbs.db
-.DS_Store
+# File aneh yang tidak sengaja dibuat PowerShell
+$null
+
+# Preferensi tool lokal
+.commandcode/
+
+# Template pembanding (PPT 218 MB melebihi batas 100 MB GitHub; bukan naskah aktif)
+Penulisan/template/

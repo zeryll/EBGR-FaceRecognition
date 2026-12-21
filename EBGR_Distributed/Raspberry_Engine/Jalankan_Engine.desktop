@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=E-BGR Engine (Raspberry Pi)
+Comment=Menjalankan engine.py E-BGR (port 5001) dan tersambung ke laptop
+Exec=bash -c "f=\"%k\"; f=\"\${f#file://}\"; cd \"\$(dirname \"\$f\")\" && exec bash ./start_engine.sh engine.py"
+Terminal=true
+Icon=utilities-terminal
+Categories=Utility;Network;

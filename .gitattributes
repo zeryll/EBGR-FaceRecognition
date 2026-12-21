@@ -1,0 +1,23 @@
+# ============================================================
+#  E-BGR — .gitattributes
+#  File untuk Raspberry Pi/Linux (.sh, .desktop) WAJIB LF agar bisa dieksekusi.
+# ============================================================
+
+* text=auto
+
+*.sh       text eol=lf
+*.desktop  text eol=lf
+*.py       text eol=lf
+*.md       text eol=lf
+
+*.bat      text eol=crlf
+*.cmd      text eol=crlf
+
+*.docx     binary
+*.pdf      binary
+*.pptx     binary
+*.jpg      binary
+*.jpeg     binary
+*.png      binary
+*.db       binary
+*.pickle   binary

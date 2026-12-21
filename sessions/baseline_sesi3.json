@@ -1,0 +1,368 @@
+{
+    "dibuat":  "2026-12-17 12:06",
+    "oleh":  "SESI-3 Penulisan",
+    "catatan":  "Fingerprint file sumber yang memengaruhi naskah. Jalankan sessions\\cek_perubahan.ps1 untuk membandingkan.",
+    "jumlah_file":  45,
+    "file":  [
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/server.py",
+                     "area":  "SESI-1",
+                     "sha256":  "2EABA5F2A2710893F1C64C3534F16893BEE9E40461213F0E516AC31130A576DE",
+                     "ukuran":  18284,
+                     "modifikasi":  "2026-09-19 15:45:11",
+                     "dampak_naskah":  "Endpoint /api/*, login/role, rollback 503 saat RPi gagal, log_verifikasi, MQTT (broker.emqx.io:1883, topik ebgr/tamu/checkin \u0026 checkout), /api/embeddings"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/modules/database.py",
+                     "area":  "SESI-1",
+                     "sha256":  "3E0EC5B61BCDC3B9635D7AE4632184E3BF6D16927C12F0BB5915AD3A7A8071A6",
+                     "ukuran":  2077,
+                     "modifikasi":  "2026-09-10 22:10:55",
+                     "dampak_naskah":  "Skema tabel tamu \u0026 log_verifikasi (Tabel 8), format ID T###"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/web/app.js",
+                     "area":  "SESI-1",
+                     "sha256":  "D9A12F2536AE1EEEF3B88945CE92D2F5314DC4D45D4E0682AD7EB87645AE4A91",
+                     "ukuran":  26386,
+                     "modifikasi":  "2026-09-19 16:10:56",
+                     "dampak_naskah":  "Dashboard, hak akses admin/user, polling status RPi 15000 ms, MQTT WebSocket wss://broker.emqx.io:8084/mqtt"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/web/index.html",
+                     "area":  "SESI-1",
+                     "sha256":  "23978B8E7ABA81386890DD9F0E1BA366D7FD8AE470E7B46056ACCF010A063D09",
+                     "ukuran":  20197,
+                     "modifikasi":  "2026-09-19 15:46:18",
+                     "dampak_naskah":  "Tampilan halaman dashboard/log/status (Gambar 6-13), fitur web 4.1 \u0026 4.5"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/web/login.html",
+                     "area":  "SESI-1",
+                     "sha256":  "E374A8ECD6BF84C56F397FBA616975552652684D0CC4F4892D5E5730C4A9DD99",
+                     "ukuran":  5837,
+                     "modifikasi":  "2026-08-14 20:35:31",
+                     "dampak_naskah":  "Halaman login (Gambar 6)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/web/style.css",
+                     "area":  "SESI-1",
+                     "sha256":  "F8100929E8828C0F513B6C9430E894A8CC386E9F963E19AF5008084A0DC21D1F",
+                     "ukuran":  19956,
+                     "modifikasi":  "2026-08-14 20:37:22",
+                     "dampak_naskah":  "Tampilan web dashboard (Gambar 6-13)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/config.py",
+                     "area":  "SESI-1",
+                     "sha256":  "058E5077AAD4863E0F052906BC0D46285FFA4F6F877F3CE7A9DCE2DF8D2C70A9",
+                     "ukuran":  456,
+                     "modifikasi":  "2026-12-01 12:39:03",
+                     "dampak_naskah":  "ENGINE_URL, SERVER_HOST, SERVER_PORT 5000 (Subbab 3.5.1)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/server_uji.py",
+                     "area":  "SESI-1",
+                     "sha256":  "F17F63456E1184A268632B649CCFA2E86B953E8AA340D3BA4B9830007BED026B",
+                     "ukuran":  24839,
+                     "modifikasi":  "2026-12-15 23:52:52",
+                     "dampak_naskah":  "Pencatatan CSV pengujian \u0026 panel uji (kontrak bagian 5)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/ringkas_uji_otomatis.py",
+                     "area":  "SESI-1",
+                     "sha256":  "BCA853AC509BE58D79E88C1269E5815AA050E83C5504326D9C6447220FC7E0BF",
+                     "ukuran":  17415,
+                     "modifikasi":  "2026-12-15 23:54:19",
+                     "dampak_naskah":  "Aturan metrik ringkasan (akurasi/confusion/latency)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/kumpulkan_hasil_uji.py",
+                     "area":  "SESI-1",
+                     "sha256":  "3DEB898322DC7B29575AA80807021E899DA58041D6EA0F5D10F0D0812AFD2F58",
+                     "ukuran":  22347,
+                     "modifikasi":  "2026-12-01 12:48:13",
+                     "dampak_naskah":  "Agregasi CSV menjadi tabel Bab IV (kontrak bagian 5-6); merujuk PENULISAN/analisis"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/siapkan_db_uji.py",
+                     "area":  "SESI-1",
+                     "sha256":  "ACE29685558E13678BA60CD7DA4FEC229D16D10C57FC6312C6D29FC26E63EF3E",
+                     "ukuran":  4468,
+                     "modifikasi":  "2026-11-23 12:45:09",
+                     "dampak_naskah":  "Persiapan/arsip DB uji (data asli vs data uji)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/engine.py",
+                     "area":  "SESI-2",
+                     "sha256":  "1B3640C06D23AED2AC412EEE3882C8A83932B0EF9DEA96504DCBFE7AEC24654A",
+                     "ukuran":  19451,
+                     "modifikasi":  "2026-11-22 23:20:28",
+                     "dampak_naskah":  "Endpoint /engine/*, port 5001, kamera MJPG 640x480 V4L2, stream ~20fps q70, validasi blur/no_face/multi_face/inconsistent, check-in 3 foto, check-out matching, konfirmasi petugas"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/engine_config.py",
+                     "area":  "SESI-2",
+                     "sha256":  "0B0C69A1BAF13F7E9A2211AA021798E05F125650BF1623AA8FDDACFF9F9AA233",
+                     "ukuran":  1919,
+                     "modifikasi":  "2026-12-16 00:24:09",
+                     "dampak_naskah":  "ENGINE_HOST/PORT 5001, CAMERA_SOURCE 0, BLUR_THRESHOLD 100.0, LAPTOP_URL"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/modules/face_engine.py",
+                     "area":  "SESI-2",
+                     "sha256":  "CA797407E4ED23BD0C314CEC0A585C4AE1119869F0BAB60BB64829C246981562",
+                     "ukuran":  1635,
+                     "modifikasi":  "2026-09-10 22:13:00",
+                     "dampak_naskah":  "Deteksi HOG, embedding 128-D ResNet Dlib, is_consistent 0.4, find_match 0.6"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/modules/vision.py",
+                     "area":  "SESI-2",
+                     "sha256":  "C9F1EF7D13EC25EA7764C457FCA95F93E66DD295DEFE320C839A3C2601C90190",
+                     "ukuran":  504,
+                     "modifikasi":  "2026-09-10 22:12:46",
+                     "dampak_naskah":  "Variance of Laplacian, ambang blur 100.0 (Subbab 2.4 \u0026 3.5.2)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/modules/laptop_api.py",
+                     "area":  "SESI-2",
+                     "sha256":  "3E6922C4FA5A172660DE0668A40DC6499DB426E6589CB108BB93AD6205B703FC",
+                     "ukuran":  2802,
+                     "modifikasi":  "2026-09-10 22:13:18",
+                     "dampak_naskah":  "Komunikasi RPi-\u003eLaptop: /api/receive-enrollment, /api/receive-verification, /api/embeddings"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/engine_uji.py",
+                     "area":  "SESI-2",
+                     "sha256":  "2D57B84ACE23E4BDED763D00D6EA907B5FAF84845F3851E0EE4203BC4755A54B",
+                     "ukuran":  11789,
+                     "modifikasi":  "2026-12-15 23:49:54",
+                     "dampak_naskah":  "Pencatatan waktu tiap tahap \u0026 sumber daya RPi (capture_*.csv, lembar_uji_sumberdaya_*.csv)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/untuk_bab4/lembar_uji_checkout.csv",
+                     "area":  "DATA",
+                     "sha256":  "CFF4B0E7C0926C29B04A1D368066EF6C1FDB1D643BCAA9585F28D0F2CDA19E28",
+                     "ukuran":  7023,
+                     "modifikasi":  "2026-11-26 12:22:01",
+                     "dampak_naskah":  "SNAPSHOT angka Bab IV (26 Nov): 73 scan, 26 matched, 47 fail; sumber Tabel 13-16"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/untuk_bab4/lembar_uji_checkin.csv",
+                     "area":  "DATA",
+                     "sha256":  "9D19752C55EFCCCA18B980C26C66DCE0E9274BEBE6EE972857D6D31E36244FBA",
+                     "ukuran":  3744,
+                     "modifikasi":  "2026-11-26 12:22:01",
+                     "dampak_naskah":  "SNAPSHOT angka check-in Bab IV: 70 permintaan, 26 diterima, 6 selesai; sumber Tabel 17"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/untuk_bab4/laporan_kumpul.md",
+                     "area":  "DATA",
+                     "sha256":  "E8F7F6FE8FEA839F8E62AB3CBF08754EAE105A993F6D058026DC99ABDF9000E7",
+                     "ukuran":  3138,
+                     "modifikasi":  "2026-11-26 12:22:01",
+                     "dampak_naskah":  "Kondisi latar \u0026 waktu tahap RPi: Subbab 4.3, 4.4, Tabel 13, 17-19"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/untuk_bab4/lembar_uji_integrasi.csv",
+                     "area":  "DATA",
+                     "sha256":  "511D41034C1E69B017C1DA8CBB0FC244076DA6C5FBAD68254398169D82E0D424",
+                     "ukuran":  621,
+                     "modifikasi":  "2026-11-26 12:22:01",
+                     "dampak_naskah":  "I4/I5 hasil agregasi; Subbab 4.5 dan Bab 5"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/untuk_bab4/lembar_uji_sumberdaya.csv",
+                     "area":  "DATA",
+                     "sha256":  "3B18AD9048A402B642A1F25340C3CDE3694F2D90093AB7E74440228DAEDBFC5E",
+                     "ukuran":  73782,
+                     "modifikasi":  "2026-11-26 12:22:01",
+                     "dampak_naskah":  "Sumber daya RPi agregasi (CPU/RAM/suhu); Tabel 19"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/untuk_bab4/waktu_tahap_rpi.csv",
+                     "area":  "DATA",
+                     "sha256":  "B0AA3B2CFB3B2F2896168EFD3F94E38DF68A4C622D946AE674B0A42CE3B62920",
+                     "ukuran":  13326,
+                     "modifikasi":  "2026-11-26 12:22:01",
+                     "dampak_naskah":  "Waktu tiap tahap RPi agregasi; Subbab 4.4 \u0026 pembahasan"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/lembar_uji_checkout.csv",
+                     "area":  "DATA",
+                     "sha256":  "83673C9166CB391FDEF0E4D9DF2B04DAC6C33F1F007BC5EF82A59166650B5E8D",
+                     "ukuran":  7105,
+                     "modifikasi":  "2026-12-01 12:45:58",
+                     "dampak_naskah":  "Data uji terbaru (kini 74 baris; ada baris 74 tgl 1 Des) - bandingkan dgn snapshot untuk_bab4"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/lembar_uji_checkin.csv",
+                     "area":  "DATA",
+                     "sha256":  "9D19752C55EFCCCA18B980C26C66DCE0E9274BEBE6EE972857D6D31E36244FBA",
+                     "ukuran":  3744,
+                     "modifikasi":  "2026-11-23 15:43:57",
+                     "dampak_naskah":  "Data uji check-in terbaru (bandingkan dgn snapshot untuk_bab4)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/hasil_uji/integrasi_manual.csv",
+                     "area":  "DATA",
+                     "sha256":  "5A1DCEE6059D08365D81BA48669F6E278E494A7FD95858E52BB1BCDE78A906E8",
+                     "ukuran":  208,
+                     "modifikasi":  "2026-11-26 12:12:21",
+                     "dampak_naskah":  "I1,I2,I3,I8,I9; saat ini masih kosong -\u003e Subbab 4.5 \u0026 Bab 5"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/data/local_ebgr.db",
+                     "area":  "DATA",
+                     "sha256":  "F6BBAD9C0871CCDC3AD73B3BF928C483010735308C800E654EE603D4E6531044",
+                     "ukuran":  86016,
+                     "modifikasi":  "2026-12-16 00:59:32",
+                     "dampak_naskah":  "DB aktif (saat ini data uji, bukan data 11 orang asli)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Laptop_Backend/data/_arsip_sebelum_uji_20261123_123918/local_ebgr.db",
+                     "area":  "DATA",
+                     "sha256":  "6F03B2F83E4C6849171471AA5000E3E79DE32C1168134BE7B9A2BCB6038E21F3",
+                     "ukuran":  180224,
+                     "modifikasi":  "2026-11-13 11:06:20",
+                     "dampak_naskah":  "Arsip DB data asli (18 ID/54 vektor) - sumber Subbab 4.2, Tabel 9-12"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/hasil_uji/capture_20261123_123900.csv",
+                     "area":  "DATA",
+                     "sha256":  "B9C70B006551730AC88F09430C5165097E1A595A4932B35316FE163E610139F5",
+                     "ukuran":  2261,
+                     "modifikasi":  "2026-11-23 16:02:12",
+                     "dampak_naskah":  "Waktu tahap RPi (dilewati di laporan - di luar waktu uji)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/hasil_uji/capture_20261123_151107.csv",
+                     "area":  "DATA",
+                     "sha256":  "D02CDB327115DC20023DAF042FA5F9534405E88CA8DD48672536566881D30400",
+                     "ukuran":  12033,
+                     "modifikasi":  "2026-11-23 16:02:12",
+                     "dampak_naskah":  "Waktu tahap RPi (DIPAKAI) - Tabel 17-19"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/hasil_uji/capture_20261123_153940.csv",
+                     "area":  "DATA",
+                     "sha256":  "1A6BF23776AACBED6860462E26988FDA7B0501FEE6104316132D33AFD89A7FB8",
+                     "ukuran":  1454,
+                     "modifikasi":  "2026-11-23 16:02:12",
+                     "dampak_naskah":  "Waktu tahap RPi (DIPAKAI) - Tabel 17-19"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/hasil_uji/lembar_uji_sumberdaya_20261123_123900.csv",
+                     "area":  "DATA",
+                     "sha256":  "B7761A6A17D875491F8EFE3A99101084E2D810DCFC7936C5BE4A4022FF73C579",
+                     "ukuran":  76021,
+                     "modifikasi":  "2026-11-23 16:02:12",
+                     "dampak_naskah":  "Sumber daya RPi (dilewati di laporan - di luar waktu uji)"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/hasil_uji/lembar_uji_sumberdaya_20261123_151107.csv",
+                     "area":  "DATA",
+                     "sha256":  "E870355B1FFD5ED7BF0E08B02DF59F1B5D7DF10F57AF0377CC598E6737AA66EC",
+                     "ukuran":  62310,
+                     "modifikasi":  "2026-11-23 16:02:12",
+                     "dampak_naskah":  "Sumber daya RPi (DIPAKAI) - Tabel 19"
+                 },
+                 {
+                     "path":  "EBGR_Distributed/Raspberry_Engine/hasil_uji/lembar_uji_sumberdaya_20261123_153940.csv",
+                     "area":  "DATA",
+                     "sha256":  "2574FCE90B9F623C735F9649604BDF4B97641D83DBDB7133EDFF1E6F2B86753E",
+                     "ukuran":  11138,
+                     "modifikasi":  "2026-11-23 16:02:12",
+                     "dampak_naskah":  "Sumber daya RPi (DIPAKAI) - Tabel 19"
+                 },
+                 {
+                     "path":  "Penulisan/Draf_Skripsi_Bab1_sd_Bab5_IPB_v4.docx",
+                     "area":  "NASKAH",
+                     "sha256":  "51EFB2E7AB09359FB5BC78F7377D1AE9EAC23AE1522CBB397B4213AA512104E4",
+                     "ukuran":  4653759,
+                     "modifikasi":  "2026-11-29 16:48:41",
+                     "dampak_naskah":  "NASKAH UTAMA (55 hlm, 28 komentar Word, 21 tabel, 14 gambar)"
+                 },
+                 {
+                     "path":  "Draf_Skripsi_Bab1_sd_Bab5_IPB_v4.docx",
+                     "area":  "NASKAH",
+                     "sha256":  "51EFB2E7AB09359FB5BC78F7377D1AE9EAC23AE1522CBB397B4213AA512104E4",
+                     "ukuran":  4653759,
+                     "modifikasi":  "2026-11-29 16:48:41",
+                     "dampak_naskah":  "Duplikat root naskah (saat baseline identik dgn Penulisan/)"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Laptop_Backend/server.py",
+                     "area":  "SESI-1",
+                     "sha256":  "2EABA5F2A2710893F1C64C3534F16893BEE9E40461213F0E516AC31130A576DE",
+                     "ukuran":  18284,
+                     "modifikasi":  "2026-11-14 14:18:27",
+                     "dampak_naskah":  "Cermin simulasi; wajib sama dgn asli (kecuali config)"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Laptop_Backend/modules/database.py",
+                     "area":  "SESI-1",
+                     "sha256":  "3E0EC5B61BCDC3B9635D7AE4632184E3BF6D16927C12F0BB5915AD3A7A8071A6",
+                     "ukuran":  2077,
+                     "modifikasi":  "2026-11-14 14:18:27",
+                     "dampak_naskah":  "Cermin simulasi; wajib sama dgn asli"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Laptop_Backend/web/app.js",
+                     "area":  "SESI-1",
+                     "sha256":  "D9A12F2536AE1EEEF3B88945CE92D2F5314DC4D45D4E0682AD7EB87645AE4A91",
+                     "ukuran":  26386,
+                     "modifikasi":  "2026-11-14 14:18:27",
+                     "dampak_naskah":  "Cermin simulasi; wajib sama dgn asli"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Laptop_Backend/config.py",
+                     "area":  "SESI-1",
+                     "sha256":  "99DEA4610B9F746658AA11A5FF928E190A872AE150585E2681DA23BF41E7FCC4",
+                     "ukuran":  445,
+                     "modifikasi":  "2026-11-14 14:18:34",
+                     "dampak_naskah":  "Cermin simulasi (sengaja beda: 127.0.0.1)"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Raspberry_Engine/engine.py",
+                     "area":  "SESI-2",
+                     "sha256":  "5AA7D3C4CE22B2C923530B7FEE70DDE6D6671535986D63FE68868933A9CB74C5",
+                     "ukuran":  19195,
+                     "modifikasi":  "2026-11-14 14:18:27",
+                     "dampak_naskah":  "Cermin simulasi (saat baseline beda tipis dari asli: tidak membaca BLUR_THRESHOLD config)"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Raspberry_Engine/engine_config.py",
+                     "area":  "SESI-2",
+                     "sha256":  "BD26F89F5B222B18FFC76DAA717F124B7B52974E2418D7A4D1896DD57FD4AF0F",
+                     "ukuran":  467,
+                     "modifikasi":  "2026-11-16 14:34:48",
+                     "dampak_naskah":  "Cermin simulasi (sengaja beda: 127.0.0.1)"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Raspberry_Engine/modules/face_engine.py",
+                     "area":  "SESI-2",
+                     "sha256":  "CA797407E4ED23BD0C314CEC0A585C4AE1119869F0BAB60BB64829C246981562",
+                     "ukuran":  1635,
+                     "modifikasi":  "2026-11-14 14:18:27",
+                     "dampak_naskah":  "Cermin simulasi; wajib sama dgn asli"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Raspberry_Engine/modules/vision.py",
+                     "area":  "SESI-2",
+                     "sha256":  "C9F1EF7D13EC25EA7764C457FCA95F93E66DD295DEFE320C839A3C2601C90190",
+                     "ukuran":  504,
+                     "modifikasi":  "2026-11-14 14:18:27",
+                     "dampak_naskah":  "Cermin simulasi; wajib sama dgn asli"
+                 },
+                 {
+                     "path":  "EBGR_Simulasi_Laptop/Raspberry_Engine/modules/laptop_api.py",
+                     "area":  "SESI-2",
+                     "sha256":  "3E6922C4FA5A172660DE0668A40DC6499DB426E6589CB108BB93AD6205B703FC",
+                     "ukuran":  2802,
+                     "modifikasi":  "2026-11-14 14:18:27",
+                     "dampak_naskah":  "Cermin simulasi; wajib sama dgn asli"
+                 }
+             ]
+}

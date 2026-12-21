@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Atur IP Laptop (E-BGR)
+Comment=Menyimpan IP laptop ke laptop_ip.txt agar engine tersambung ke laptop
+Exec=bash -c "f=\"%k\"; f=\"\${f#file://}\"; cd \"\$(dirname \"\$f\")\" && exec bash ./atur_ip_laptop.sh"
+Terminal=false
+Icon=network-workgroup
+Categories=Utility;Network;

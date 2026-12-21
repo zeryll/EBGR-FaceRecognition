@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-BGR v2 — Monitoring Tamu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/mqtt/dist/mqtt.min.js" async></script>
+</head>
+<body>
+<div class="app-container">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="logo-icon">⚡</div>
+            <div class="brand-text">
+                <h2>E-BGR <span style="font-size:10px;color:#22d3ee;font-weight:500">v2</span></h2>
+                <span>PLN UPDL BOGOR</span>
+            </div>
+        </div>
+
+        <nav class="nav-menu">
+            <a href="#" class="nav-item active" id="nav-dashboard"
+               data-role="admin" onclick="showPage('dashboard'); return false;">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Dashboard Utama</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-logs"
+               data-role="admin" onclick="showPage('logs'); return false;">
+                <span class="nav-icon">📋</span>
+                <span class="nav-label">Log Kehadiran</span>
+            </a>
+            <a href="#" class="nav-item" id="nav-status"
+               data-role="admin" onclick="showPage('status'); return false;">
+                <span class="nav-icon">🛡️</span>
+                <span class="nav-label">Status IoT Node</span>
+            </a>
+        </nav>
+
+        <!-- Engine Status -->
+        <div class="mqtt-status-card" id="engine-status-card">
+            <div class="status-indicator" id="engine-status-light"></div>
+            <div class="status-info">
+                <span class="status-title" id="engine-status-text">Memeriksa Engine...</span>
+                <span class="status-sub">Raspberry Pi Engine</span>
+            </div>
+        </div>
+
+        <!-- MQTT Status -->
+        <div class="mqtt-status-card">
+            <div class="status-indicator" id="mqtt-status-light"></div>
+            <div class="status-info">
+                <span class="status-title" id="mqtt-status-text">Menghubungkan MQTT...</span>
+                <span class="status-sub">broker.emqx.io</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="main-content">
+
+        <!-- Header -->
+        <header class="top-header">
+            <div class="header-title">
+                <h1 id="page-title">Monitoring Kehadiran Tamu</h1>
+                <p>Sistem Pengenalan Wajah E-BGR · PLN UPDL Bogor · <span style="color:#22d3ee">Distributed v2</span></p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-demo" id="btn-simulasi" data-role="admin">✨ Simulasi Signal</button>
+                <div class="live-clock">00:00:00 WIB</div>
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">A</div>
+                    <span id="user-name">Admin</span>
+                    <span id="user-badge" class="role-badge badge-admin">Admin</span>
+                    <button class="btn-logout" onclick="doLogout()">⎋ Keluar</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ============================
+             PAGE: DASHBOARD (Admin)
+             ============================ -->
+        <div id="page-dashboard" class="page active" data-role="admin">
+
+            <section class="stats-grid">
+                <div class="stat-card glass glow-blue">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-data">
+                        <span class="stat-label">Tamu Di Dalam</span>
+                        <h3 class="stat-value" id="count-checkedin">0</h3>
+                        <span class="stat-trend trend-up">Aktif saat ini</span>
+                    </div>
+                </div>
+                <div class="stat-card glass glow-green">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-data">
+                        <span class="stat-label">Total Check-In Hari Ini</span>
+                        <h3 class="stat-value" id="count-total-in">0</h3>
+                        <span class="stat-trend">Terverifikasi Biometrik</span>
+                    </div>
+                </div>
+                <div class="stat-card glass glow-purple">
+                    <div class="stat-icon">🚪</div>
+                    <div class="stat-data">
+                        <span class="stat-label">Total Check-Out Hari Ini</span>
+                        <h3 class="stat-value" id="count-total-out">0</h3>
+                        <span class="stat-trend">Selesai Kunjungan</span>
+                    </div>
+                </div>
+                <div class="stat-card glass glow-cyan">
+                    <div class="stat-icon">🤖</div>
+                    <div class="stat-data">
+                        <span class="stat-label">Status Engine RPi</span>
+                        <h3 class="stat-value" id="engine-stat-text" style="font-size:16px">Memeriksa...</h3>
+                        <span class="stat-trend">Raspberry Pi Engine</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kontrol Kamera (Admin) -->
+            <section class="control-panel glass">
+                <div class="control-header">
+                    <h2>📷 Kontrol Engine Raspberry Pi</h2>
+                    <span class="control-sub">Perintah dikirim ke Raspberry Pi melalui API. Pastikan engine.py sudah berjalan di RPi.</span>
+                </div>
+                <div class="control-buttons">
+                    <!-- Tombol Check-In: membuka modal input nama -->
+                    <button class="btn-control btn-checkin-start"
+                            onclick="openCheckinModal()">
+                        <span class="btn-control-icon">📸</span>
+                        <div class="btn-control-text">
+                            <strong>Mulai Pendaftaran (Check-In)</strong>
+                            <span>Input nama tamu → Perintah ke RPi → Kamera terbuka di RPi</span>
+                        </div>
+                    </button>
+                    <button class="btn-control btn-checkout-start"
+                            onclick="startCheckout(this)">
+                        <span class="btn-control-icon">🔍</span>
+                        <div class="btn-control-text">
+                            <strong>Mulai Verifikasi / Check-Out</strong>
+                            <span>Kirim perintah ke RPi → Kamera verifikasi dibuka di RPi</span>
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Live Feed -->
+            <section class="dashboard-body-single">
+                <div class="section-card glass live-feed-container">
+                    <div class="card-header">
+                        <h2>🔴 Live Notification Feed (MQTT Stream)</h2>
+                        <span class="pulse-badge">LIVE STREAM</span>
+                    </div>
+                    <div class="feed-list" id="feed-list">
+                        <div class="empty-feed" id="empty-feed-msg">
+                            <span>📡 Menunggu sinyal dari Raspberry Pi Engine...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================
+             PAGE: LOG KEHADIRAN (Admin)
+             ============================ -->
+        <div id="page-logs" class="page hidden" data-role="admin">
+            <header class="top-header" style="margin-bottom:0">
+                <div class="header-title" style="display:none"></div>
+                <div class="header-actions">
+                    <button class="btn btn-demo" onclick="fetchDatabaseLogs()">🔄 Refresh</button>
+                </div>
+            </header>
+
+            <section class="stats-grid">
+                <div class="stat-card glass glow-green">
+                    <div class="stat-icon">📥</div>
+                    <div class="stat-data">
+                        <span class="stat-label">Total Check-In</span>
+                        <h3 class="stat-value" id="log-count-in">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass glow-purple">
+                    <div class="stat-icon">📤</div>
+                    <div class="stat-data">
+                        <span class="stat-label">Total Check-Out</span>
+                        <h3 class="stat-value" id="log-count-out">0</h3>
+                    </div>
+                </div>
+                <div class="stat-card glass glow-blue">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-data">
+                        <span class="stat-label">Total Semua Log</span>
+                        <h3 class="stat-value" id="log-count-total">0</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-card glass">
+                <div class="card-header">
+                    <h2>📋 Rekapitulasi Lengkap Log Kehadiran</h2>
+                    <div class="search-box">
+                        <input type="text" id="input-search" placeholder="Cari nama / ID tamu...">
+                    </div>
+                </div>
+                <div class="table-wrapper">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No.</th><th>ID Tamu</th><th>Nama</th><th>Event</th>
+                                <th>Waktu</th><th>Metode</th><th>Status</th><th>Preview Wajah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================
+             PAGE: STATUS IOT (Admin)
+             ============================ -->
+        <div id="page-status" class="page hidden" data-role="admin">
+            <section class="section-card glass" style="padding:60px;text-align:center">
+                <div style="font-size:64px;margin-bottom:20px">🛡️</div>
+                <h2 style="margin-bottom:12px">Status Koneksi IoT Node</h2>
+                <p style="color:var(--text-muted)">Monitoring status Raspberry Pi Engine secara real-time.</p>
+                <div class="glass" style="padding:20px;border-radius:12px;max-width:400px;margin:24px auto 0">
+                    <div style="display:flex;align-items:center;gap:14px">
+                        <div class="status-indicator" id="iot-status-light"></div>
+                        <div>
+                            <div style="font-weight:600;font-size:14px" id="iot-status-label">Memeriksa koneksi engine...</div>
+                            <div style="font-size:12px;color:var(--text-dim)" id="iot-status-sub">Raspberry Pi Engine :5001</div>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn btn-demo" style="margin-top:20px" onclick="checkEngineStatus()">🔄 Cek Status Engine</button>
+            </section>
+        </div>
+
+        <!-- ============================
+             PAGE: CHECK-IN USER (Non-Admin)
+             ============================ -->
+        <div id="page-checkin-user" class="page hidden">
+            <section class="user-checkin-panel glass">
+                <div style="text-align:center;margin-bottom:32px">
+                    <div style="font-size:64px;margin-bottom:16px">📸</div>
+                    <h2 style="font-size:22px;font-weight:700;margin-bottom:8px">Mulai Pendaftaran Tamu</h2>
+                    <p style="color:var(--text-muted);font-size:14px">
+                        Input nama tamu, lalu kamera di Raspberry Pi akan terbuka secara otomatis.
+                    </p>
+                </div>
+                <button class="btn-control btn-checkin-start" style="max-width:400px;margin:0 auto"
+                        onclick="openCheckinModal()">
+                    <span class="btn-control-icon">📸</span>
+                    <div class="btn-control-text">
+                        <strong>Buka Kamera Check-In di RPi</strong>
+                        <span>Input nama tamu baru untuk memulai</span>
+                    </div>
+                </button>
+                <div style="margin-top:24px;text-align:center">
+                    <div class="live-clock" style="display:inline-block;font-size:14px;color:var(--text-muted)">
+                        00:00:00 WIB
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+</div>
+
+<!-- Toast -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Face Preview Modal -->
+<div class="modal-overlay hidden" id="face-modal">
+    <div class="modal-card glass">
+        <div class="modal-header">
+            <h2 id="modal-title">👤 Preview Wajah</h2>
+            <button class="btn-close-modal" onclick="closeModal()">✕</button>
+        </div>
+        <div id="modal-body">
+            <div class="modal-loading">⏳ Memuat foto...</div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL INPUT NAMA CHECK-IN ===== -->
+<div class="modal-overlay hidden" id="checkin-modal">
+    <div class="modal-card glass" style="max-width:460px">
+        <div class="modal-header">
+            <h2>📸 Pendaftaran Tamu Baru</h2>
+            <button class="btn-close-modal" onclick="closeCheckinModal()">✕</button>
+        </div>
+        <div style="padding:24px 0 8px">
+            <p style="color:var(--text-muted);font-size:13px;margin-bottom:20px;line-height:1.6">
+                Masukkan nama tamu yang akan didaftarkan.<br>
+                Kamera di <strong style="color:#22d3ee">Raspberry Pi</strong> akan langsung muncul di layar ini.
+            </p>
+            <label style="display:block;font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px">NAMA LENGKAP TAMU</label>
+            <input type="text" id="input-nama-tamu"
+                   placeholder="Contoh: John Doe"
+                   style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+                          border-radius:10px;padding:12px 15px;color:#f1f5f9;font-size:14px;
+                          font-family:Inter,sans-serif;outline:none;margin-bottom:20px;"
+                   onkeydown="if(event.key==='Enter') submitCheckin()">
+            <div id="checkin-feedback" style="display:none;padding:12px 16px;border-radius:10px;
+                 font-size:13px;margin-bottom:16px;"></div>
+            <div style="display:flex;gap:12px">
+                <button onclick="submitCheckin()" id="btn-submit-checkin"
+                        style="flex:1;background:linear-gradient(135deg,#3b82f6,#22d3ee);
+                               color:#fff;border:none;border-radius:10px;padding:13px;
+                               font-weight:700;font-size:14px;cursor:pointer;font-family:Inter,sans-serif">
+                    📸 Mulai Check-In
+                </button>
+                <button onclick="closeCheckinModal()"
+                        style="background:rgba(255,255,255,.07);color:#94a3b8;border:1px solid rgba(255,255,255,.1);
+                               border-radius:10px;padding:13px 20px;font-size:14px;cursor:pointer;font-family:Inter,sans-serif">
+                    Batal
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL STREAMING (Check-In & Check-Out) ===== -->
+<div class="modal-overlay hidden" id="stream-modal">
+    <div class="modal-card glass" style="max-width:720px;width:95vw">
+        <div class="modal-header">
+            <h2 id="stream-title">📸 Live Kamera RPi</h2>
+            <button class="btn-close-modal" onclick="closeStreamModal()">✕</button>
+        </div>
+        <div style="padding:8px 0">
+
+            <!-- Live Stream -->
+            <div style="position:relative;background:#000;border-radius:12px;overflow:hidden;margin-bottom:16px">
+                <img id="stream-img" style="width:100%;display:block;border-radius:12px;min-height:300px"
+                     alt="Live Stream" src="">
+                <div id="stream-offline" style="position:absolute;inset:0;display:flex;align-items:center;
+                     justify-content:center;color:#94a3b8;font-size:14px;background:rgba(0,0,0,.8)">
+                    ⏳ Menghubungkan ke kamera RPi...
+                </div>
+            </div>
+
+            <!-- Progress Dots (Check-In) -->
+            <div id="stream-dots" style="text-align:center;margin-bottom:12px;display:none">
+                <span class="sdot" style="font-size:22px;margin:0 6px;color:#334155">○</span>
+                <span class="sdot" style="font-size:22px;margin:0 6px;color:#334155">○</span>
+                <span class="sdot" style="font-size:22px;margin:0 6px;color:#334155">○</span>
+            </div>
+
+            <!-- Preview Thumbnails (Check-In) -->
+            <div id="stream-previews" style="display:none;gap:10px;justify-content:center;margin-bottom:12px"></div>
+
+            <!-- Info & Status -->
+            <div id="stream-info" style="text-align:center;font-size:13px;color:#22d3ee;margin-bottom:6px"></div>
+            <div id="stream-status" style="text-align:center;font-weight:600;font-size:15px;color:#f1f5f9;
+                 margin-bottom:4px">Posisikan wajah di dalam kotak</div>
+            <div id="stream-sub" style="text-align:center;font-size:12px;color:#94a3b8;margin-bottom:16px"></div>
+
+            <!-- Tombol-Tombol -->
+            <div id="stream-btns" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+                <button id="btn-capture" onclick="doCapture()"
+                        style="background:linear-gradient(135deg,#3b82f6,#22d3ee);color:#fff;border:none;
+                               border-radius:10px;padding:12px 24px;font-weight:700;font-size:14px;
+                               cursor:pointer;font-family:Inter,sans-serif">
+                    📸 Ambil Foto
+                </button>
+                <button id="btn-scan" onclick="doCapture()" style="display:none;
+                        background:linear-gradient(135deg,#a855f7,#6366f1);color:#fff;border:none;
+                        border-radius:10px;padding:12px 24px;font-weight:700;font-size:14px;
+                        cursor:pointer;font-family:Inter,sans-serif">
+                    📷 Scan Wajah
+                </button>
+                <button id="btn-confirm-yes" onclick="confirmCheckout()" style="display:none;
+                        background:#10b981;color:#fff;border:none;border-radius:10px;padding:12px 24px;
+                        font-weight:700;font-size:14px;cursor:pointer;font-family:Inter,sans-serif">
+                    ✅ Ya, Benar
+                </button>
+                <button id="btn-confirm-no" onclick="rejectCheckout()" style="display:none;
+                        background:#ef4444;color:#fff;border:none;border-radius:10px;padding:12px 24px;
+                        font-weight:700;font-size:14px;cursor:pointer;font-family:Inter,sans-serif">
+                    ❌ Bukan Saya
+                </button>
+                <button id="btn-stream-close" onclick="closeStreamModal()"
+                        style="background:rgba(255,255,255,.07);color:#94a3b8;border:1px solid rgba(255,255,255,.1);
+                               border-radius:10px;padding:12px 20px;font-size:14px;cursor:pointer;font-family:Inter,sans-serif">
+                    ✕ Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
